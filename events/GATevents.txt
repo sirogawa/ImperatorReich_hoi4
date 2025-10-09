@@ -1,0 +1,179 @@
+﻿add_namespace = GATibents
+
+country_event ={
+	id = GATibents.1
+	title = GATibents.1.t
+	desc = GATibents.1.d
+	picture = GFX_report_event_czech_soldiers_01
+	is_triggered_only = yes
+	option = {
+		name = GATibents.1.a
+		add_stability = 0.10
+	}
+}
+
+country_event ={
+	id = GATibents.2
+	title = GATibents.2.t
+	desc = GATibents.2.d
+	picture = GFX_report_event_second_vienna_award_pact
+	is_triggered_only = yes
+	option = {
+		name = GATibents.2.a
+		add_stability = 0.10
+	}
+}
+
+country_event ={
+	id = GATibents.4
+	title = GATibents.4.t
+	desc = GATibents.4.d
+	picture = GFX_report_event_hitler_parade
+	is_triggered_only = yes
+	option = {
+		name = GATibents.4.a
+		load_oob = GAT_eventsidan
+	}
+}
+
+#国家社会主義者が革命を起こす
+country_event ={
+	id = GATibents.5
+	title = GATibents.5.t
+	desc = GATibents.5.d
+	picture = GFX_report_event_iww_demonstration
+	is_triggered_only = yes
+	#鎮圧
+	option = {
+		name = GATibents.5.a
+	}
+	#鎮圧されず
+	option = {
+		name = GATibents.5.b
+		GAT = { 
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = fascism 
+				popularity = 0.5
+			}
+		}
+	}
+}
+
+country_event ={
+	id = GATibents.6
+	title = GATibents.6.t
+	desc = GATibents.6.d
+	picture = GFX_report_event_british_inspect_troops
+	is_triggered_only = yes
+
+	option = {
+		name = GATibents.6.a
+	}
+}
+
+#崩壊イベント
+country_event ={
+	id = GATibents.7
+	title = GATibents.7.t
+	desc = GATibents.7.d
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	trigger = {
+		802 = { NOT = { is_controlled_by = YUG } }
+		212 = { NOT = { is_controlled_by = BUL } }
+		74 = { NOT = { is_controlled_by = GRE } }
+		44 = { NOT = { is_controlled_by = ALB } }
+		152 = { NOT = { is_controlled_by = AUS } }
+		802 = { NOT = { is_controlled_by = CZE } }
+		802 = { NOT = { is_controlled_by = ROM } }
+	}
+
+	option = {
+		name = GATibents.7.a
+		remove_ideas = AUS_MINZOKUMONDAI
+		set_cosmetic_tag = GAT_garituxia
+		end_puppet = BOS
+		hidden_effect = {
+		 155 = {
+	      remove_core_of = AUS
+         }
+		 43 = {
+	      remove_core_of = AUS
+         }
+	     154 = {
+	      remove_core_of = AUS
+         }
+		 664 = {
+	      remove_core_of = AUS
+         }
+		 73 = {
+	      remove_core_of = AUS
+         }
+		 70 = {
+	      remove_core_of = AUS
+         }
+		 71 = {
+	      remove_core_of = AUS
+         }
+		 764 = {
+	     remove_core_of = AUS
+         }
+		 45 = {
+	      remove_core_of = AUS
+         }
+		 109 = {
+	      remove_core_of = AUS
+         }
+		 103 = {
+	      remove_core_of = AUS
+         }
+	    }
+	   release = HUN
+	   release = YUG
+	   release = TRA
+	   release = SLO
+	   release = CZE
+	   release = BUL
+	   release = GRE
+	   release = ALB
+	   release = ROM
+	   release = AUS
+	   release = GAT
+	   hidden_effect = {
+		HUN = {
+		 transfer_state = 764
+		}
+	   }
+	 country_event = {
+	  id = GATnews.2
+	  days = 0
+     }
+	 GAT = { 
+		load_focus_tree = generic_focus
+	 } 
+	 HUN = {
+		country_event = {
+			id = HUN
+			days = 13
+		}
+	 }
+
+    }
+}
+
+country_event ={
+	id = GATibents.10
+	title = GATibents.10.t
+	desc = GATibents.10.d
+	picture = GFX_report_event_czech_soldiers_01
+	is_triggered_only = yes
+	option = {
+		name = GATibents.10.a
+		ENG = { add_to_faction = GAT }
+	}
+}

@@ -1,0 +1,131 @@
+ideas = {
+	country = {
+
+		JAP_USA_mantetu = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = ROM_king_carol_ii_hedonist
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_factory_efficiency_gain_factor = 0.06
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		CAN_mantetu = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = raj_risk_of_famine
+
+			modifier = {
+				consumer_goods_factor = 0.10
+				production_factory_efficiency_gain_factor = -0.12
+				production_speed_industrial_complex_factor = -0.2
+			}
+		}
+
+		#
+		JAP_zaibatu = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_economic_increase
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.1
+				line_change_production_efficiency_factor = -0.1
+				production_factory_max_efficiency_factor = 0.1
+				production_factory_efficiency_gain_factor = -0.02
+			}
+		}
+		
+		#八八艦隊計画
+		JAP_kantai = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = liberty_ships_focus
+
+			modifier = {
+				naval_equipment_upgrade_xp_cost = -0.1
+				consumer_goods_factor = 0.03
+				
+				equipment_bonus = {
+	
+					ship_hull_heavy = {
+						build_cost_ic = -0.05 instant = yes
+					}
+					ship_hull_carrier = {
+						build_cost_ic = -0.05 instant = yes
+					}
+					ship_hull_cruiser = {
+						build_cost_ic = -0.05 instant = yes
+					}
+					ship_hull_light = {
+						build_cost_ic = -0.05 instant = yes
+					}
+					
+					ship_hull_submarine = {
+						build_cost_ic = -0.05 instant = yes
+					}
+				}
+			}
+		}
+
+		JAP_minaosi = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_factor = -0.015
+				party_popularity_stability_factor = 0.012
+				political_power_factor = 0.01
+			}
+		}
+
+		JAP_gunminaosi = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				training_time_army_factor = 0.07
+				unit_upkeep_attrition_factor = 0.14
+			}
+		}
+
+
+
+	}
+}

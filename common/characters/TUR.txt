@@ -1,0 +1,20 @@
+characters={
+	TUR_Dmitri={
+		name=TUR_Dmitri
+		portraits={
+			civilian={
+				large=GFX_portrait_SOV_Dmitri
+			}
+		}
+		country_leader={
+			ideology=despotism
+			expire="1943.3.5.1"
+			id=-1
+			traits = {
+				TUR_throne_trait		
+			}
+			desc="YONAI_DESC" 
+		}
+	}
+
+}

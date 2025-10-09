@@ -1,0 +1,176 @@
+@tier1 = 30
+@tier2 = 20
+@tier3 = 10
+
+@experience_gain_low = 0.03
+@experience_gain_medium = 0.06
+@experience_gain_high = 0.08
+
+@chief_experience_gain_low = 0.20
+@chief_experience_gain_medium = 0.30
+@chief_experience_gain_high = 0.40
+
+leader_traits = {
+
+	#カイザー
+	IR_GER_throne_trait = {
+		random = no 
+		political_advisor_cost_factor = -0.25
+		trade_laws_cost_factor = -0.25
+		mobilization_laws_cost_factor = -0.25
+		economy_cost_factor = -0.25
+		high_command_cost_factor = -0.25
+		air_chief_cost_factor = -0.25
+		army_chief_cost_factor = -0.25
+		navy_chief_cost_factor = -0.25
+	}
+
+	#ベルギー王
+	PUE_belgian_throne_trait = {
+		random = no 
+		surrender_limit = 0.15
+		defensive_war_stability_factor = 0.4
+		army_core_defence_factor = 0.1
+		production_speed_bunker_factor = 0.1
+	}
+
+	#イギリス王
+	PUE_english_throne_trait = {
+		random = no 
+		war_support_factor = 0.05
+		stability_factor = 0.05
+		justify_war_goal_time = -0.25
+		experience_gain_navy_factor = 0.1
+	}
+
+	#連邦王国王
+	PUE_english_commonwealth_realm_throne_trait = {
+		random = no 
+		war_support_factor = 0.1
+		stability_factor = 0.1
+		justify_war_goal_time = -0.5
+		experience_gain_navy_factor = 0.25
+	}
+
+	#フランス皇帝
+	PUE_french_throne_trait = {
+		random = no 
+		stability_factor = 0.1
+		political_power_factor = 0.1
+	}
+
+	#ドイツ皇帝
+	PUE_german_throne_trait = {
+		random = no 
+		political_advisor_cost_factor = -0.25
+		trade_laws_cost_factor = -0.25
+		mobilization_laws_cost_factor = -0.25
+		economy_cost_factor = -0.25
+		high_command_cost_factor = -0.25
+		air_chief_cost_factor = -0.25
+		army_chief_cost_factor = -0.25
+		navy_chief_cost_factor = -0.25
+	}
+
+	#オランダ王
+	PUE_dutch_throne_trait = {
+		random = no 
+		stability_factor = 0.1
+		political_power_factor = 0.1
+		surrender_limit = 0.15
+	}
+
+	#ハンガリー王
+	PUE_hungarian_throne_trait = {
+		random = no 
+		stability_factor = 0.1
+		fascism_acceptance = 75
+		neutrality_acceptance = 75
+		political_power_factor = 0.2
+		generate_wargoal_tension = -0.4
+	}
+
+	#イタリア王
+	PUE_italian_throne_trait = {
+		random = no 
+		command_power_gain_mult = 0.05
+		stability_factor = 0.05
+		experience_gain_army_factor = 0.05
+	}
+
+	#天皇
+	PUE_japaense_throne_trait = {
+		random = no 
+		stability_factor = 0.6
+	}
+
+	#ルクセンブルク大公
+	PUE_luxembourgish_throne_trait = {
+		random = no 
+		stability_factor = 0.05
+		army_core_defence_factor = 0.15
+		production_speed_bunker_factor = 0.05
+	}
+
+	#満州国皇帝
+	PUE_manchurian_throne_trait = {
+		random = no 
+		army_morale_factor = 0.05
+		war_support_factor = 0.05
+		stability_factor = 0.05
+		army_core_attack_factor = 0.1
+		army_core_defence_factor = 0.1
+	}
+
+	#ポーランド王
+	PUE_polish_throne_trait = {
+		random = no 
+		political_power_factor = 0.1
+		compliance_gain = 0.05
+		stability_factor = 0.1
+		war_support_factor = 0.1
+		justify_war_goal_time = -0.25
+		cavalry_attack_factor = 0.15
+		cavalry_defence_factor = 0.15
+	}
+
+	#ルーマニア王
+	PUE_romanian_throne_trait = {
+		random = no 
+		political_advisor_cost_factor = -0.1
+		trade_laws_cost_factor = -0.1
+		mobilization_laws_cost_factor = -0.1
+		economy_cost_factor = -0.1
+		high_command_cost_factor = -0.1
+		air_chief_cost_factor = -0.1
+		army_chief_cost_factor = -0.1
+		navy_chief_cost_factor = -0.1
+		conscription_factor = 0.05
+		production_speed_bunker_factor = 0.1
+	}
+
+	#ロシア皇帝
+	PUE_russian_throne_trait = {
+		random = no 
+		resistance_growth_on_our_occupied_states = 0.1
+		required_garrison_factor = -0.15
+		war_support_factor = 0.05
+	}
+
+	#崇高なる帝国皇帝
+	TUR_throne_trait = {
+		random = no 
+		resistance_growth_on_our_occupied_states = 0.1
+		required_garrison_factor = -0.15
+		war_support_factor = 0.05
+	}
+
+	#スペイン王
+	PUE_spanish_throne_trait = {
+		random = no 
+		consumer_goods_factor = -0.05
+		stability_factor = 0.15
+		industry_repair_factor = 0.75
+		army_core_defence_factor = 0.1
+	}
+}

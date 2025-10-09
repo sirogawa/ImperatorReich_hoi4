@@ -1,0 +1,38 @@
+﻿add_namespace = SINibents
+
+country_event ={
+	id = SINibents.1
+	title = SINibents.1.t
+	desc = SINibents.1.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	option = {
+		name = SINibents.1.a
+		retire_character = MAN_aisin_gioro_puyi
+		country_event = {
+			id = mynews.5
+			days = 1
+		}
+	}
+}
+
+country_event ={
+	id = SINibents.2
+	title = SINibents.2.t
+	desc = SINibents.2.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	option = {
+		name = SINibents.2.a
+		annex_country = { target = 	XSM }
+		hidden_effect = {
+			every_country = {
+				news_event = {
+					id = mynews.16
+					days = 1
+				}
+			}
+		}
+	}
+}
+

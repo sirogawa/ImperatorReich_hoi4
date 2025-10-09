@@ -1,0 +1,878 @@
+focus_tree = {
+	id = german_focus
+	
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = GER
+		}
+	}
+	
+
+	default = no
+
+	continuous_focus_position = { x = 20 y = 1200 }
+
+	focus = {
+		id = GER_NF_one
+		icon = GFX_focus_generic_little_entente
+		x = -10
+		y = 1
+		cost = 1
+		available = {
+			has_country_flag = GER_NAISEN
+			is_ai = no
+		}
+		mutually_exclusive = { focus = GER_NF_saiken }
+        completion_reward = {
+			GER_erich_von_manstein = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						expire = "1965.1.1"
+						ideology = oligarchism
+						traits = {
+							generallissimo
+						}
+					}
+				}
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_A
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = -10
+		y = 2
+		cost = 4
+		available = {
+			has_country_flag = GER_NAISEN
+			is_ai = no 
+			is_subject = no
+		}
+		prerequisite = { focus = GER_NF_one }
+        completion_reward = {
+			declare_war_on = {
+				target = GEA
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = GER
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = GEC
+				type = annex_everything
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_B
+		icon = GFX_focus_ger_oppose_hitler
+		x = -10
+		y = 3
+		cost = 3
+		available = {
+			is_subject = no
+			has_full_control_of_state = 65
+			has_full_control_of_state = 59
+			has_full_control_of_state = 58
+		}
+		prerequisite = { focus = GER_NF_A }
+        completion_reward = {
+			custom_effect_tooltip = "ドイツは軍によって統制される"
+			every_controlled_state = {
+				set_variable = { FROM.remove_core_target_state = THIS }
+				for_each_scope_loop = {
+					array = FROM.remove_core_target_statecore_countries
+					remove_state_core = FROM.remove_core_target_state
+				}
+			}
+			set_rule = { can_create_factions = yes }
+			create_faction = "新中央同盟国"
+			country_event = {
+				id = mynews.14
+				days = 1
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_C
+		icon = GFX_focus_ger_revive_kaiserreich
+		x = -10
+		y = 4
+		cost = 10
+		prerequisite = { focus = GER_NF_B }
+        completion_reward = {
+			GER_erich_von_mansteinDK= {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						expire = "1965.1.1"
+						ideology = oligarchism
+						traits = {
+							generallissimo IR_GER_throne_trait
+						}
+					}
+				}
+			}
+			#hidden_effect = {
+				WGR = {
+					country_event = {
+						id = WGRibents.1
+						days = 10
+					}
+				}
+			#}
+        }
+    }
+
+
+	focus = {
+		id = GER_NF_D
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = -10
+		y = 5
+		cost = 10
+		prerequisite = { focus = GER_NF_C }
+        completion_reward = {
+			annex_country = { target = GEA transfer_troops = yes }
+			annex_country = { target = GEB transfer_troops = yes }
+			annex_country = { target = GEC transfer_troops = yes }
+        }
+    }
+
+	focus = {
+		id = GER_NF_saiken
+		icon = GFX_focus_ger_revive_kaiserreich
+		x = 10
+		y = 1
+		cost = 10
+		available = {
+			has_country_flag = GER_SOKUI
+		}
+		mutually_exclusive = { focus = GER_NF_one }
+        completion_reward = {
+			country_event = {
+				id = GERibents.13
+				days =1
+			}
+			add_ideas = GER_hukkou
+		}
+    }
+
+
+	focus = {
+		id = GER_NF_puroi
+		icon = GFX_focus_TUR_ratify_the_six_arrows
+		x = 10
+		y = 2
+		cost = 10
+		prerequisite = { focus = GER_NF_saiken }
+        completion_reward = {
+			country_event = {
+				id = GERibents.12
+				days =1
+			}
+		}
+    }
+
+	focus = {
+		id = GER_NF_kaikaku
+		icon = GFX_focus_ger_oppose_hitler
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = GER_NF_puroi }
+        completion_reward = {
+		}
+    }
+
+	focus = {
+		id = GER_NF_keizaiA
+		icon = GFX_focus_generic_industry_3
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = { focus = GER_NF_kaikaku }
+        completion_reward = {
+			add_ideas = GEA_keizai
+		}
+    }
+
+	focus = {
+		id = GER_NF_keizaiC
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 7
+		y = 5
+		cost = 4
+		prerequisite = { focus = GER_NF_keizaiA }
+        completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = GER_NF_keizaiD
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 9
+		y = 5
+		cost = 4
+		prerequisite = { focus = GER_NF_keizaiA }
+        completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = GER_NF_keizaiE
+		icon = GFX_goal_reichsautobahn
+		x = 8
+		y = 6
+		cost = 4
+		prerequisite = { focus = GER_NF_keizaiC }
+		prerequisite = { focus = GER_NF_keizaiD }
+        completion_reward = {
+			add_ideas = GER_grosraumwirtschaft
+		}
+    }
+
+	focus = {
+		id = GER_NF_keizaiF
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 7
+		cost = 3
+		prerequisite = { focus = GER_NF_keizaiE }
+        completion_reward = {
+			add_tech_bonus = {
+				name = GER_four_year_plan
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+    }
+
+	focus = {
+		id = GER_NF_keizaiG
+		icon = GFX_focus_mex_privatisation
+		x = 10
+		y = 8
+		cost = 1
+		prerequisite = { focus = GER_NF_keizaiF }
+		prerequisite = { focus = GER_NF_gunziE }
+        completion_reward = {
+			set_country_flag = GER_kaikakuA
+		}
+    }
+
+	focus = {
+		id = GER_NF_gaikou
+		icon = GFX_focus_generic_improve_the_administration
+		x = 26
+		y = 8
+		cost = 5
+		available = {
+			has_country_flag = GER_kaikakuA
+		}
+		ai_will_do = {
+			factor = 1
+		}
+        completion_reward = {
+        }
+    }
+
+	focus = {
+		id = GER_NF_gaikouA
+		icon = GFX_focus_SOV_the_true_tsars
+		x = 20
+		y = 9
+		cost = 5
+		mutually_exclusive = { focus = GER_NF_gaikouB focus = GER_NF_gaikouC }
+		prerequisite = { focus = GER_NF_gaikou }
+        completion_reward = {
+        }
+    }
+
+	focus = {
+		id = GER_NF_gaikouB
+		icon = GFX_focus_ger_revive_kaiserreich
+		x = 32
+		y = 9
+		cost = 5
+		mutually_exclusive = { focus = GER_NF_gaikouA focus = GER_NF_gaikouC }
+		prerequisite = { focus = GER_NF_gaikou }
+        completion_reward = {
+        }
+    }
+
+	focus = {
+		id = GER_NF_gaikouC
+		icon = GFX_focus_chi_british_cooperation
+		x = 26
+		y = 9
+		cost = 5
+		mutually_exclusive = { focus = GER_NF_gaikouA focus = GER_NF_gaikouB }
+		prerequisite = { focus = GER_NF_gaikou }
+        completion_reward = {
+        }
+    }
+
+	focus = {
+		id = GER_NF_gunziA
+		icon = GFX_focus_generic_combined_arms
+		x = 12
+		y = 4
+		cost = 10
+		prerequisite = { focus = GER_NF_kaikaku }
+        completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+    }
+
+	focus = {
+		id = GER_NF_gunziB
+		icon = GFX_focus_chi_army_reform
+		x = 12
+		y = 5
+		cost = 10
+		prerequisite = { focus = GER_NF_gunziA }
+        completion_reward = {
+			add_ideas = GEA_tyouhei
+		}
+    }
+
+	focus = {
+		id = GER_NF_gunziC
+		icon = GFX_goal_generic_army_tanks
+		x = 11
+		y = 6
+		cost = 10
+		prerequisite = { focus = GER_NF_gunziB }
+		mutually_exclusive = { focus = GER_NF_gunziD }
+        completion_reward = {
+			add_ideas = GEA_kidou
+		}
+    }
+
+	focus = {
+		id = GER_NF_gunziD
+		icon = GFX_goal_generic_army_artillery2
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = GER_NF_gunziB }
+		mutually_exclusive = { focus = GER_NF_gunziC }
+        completion_reward = {
+			add_ideas = GEA_karyoku
+		}
+    }
+
+	focus = {
+		id = GER_NF_gunziE
+		icon = GFX_focus_generic_women_in_military
+		x = 12
+		y = 7
+		cost = 2
+		prerequisite = { focus = GER_NF_gunziC focus = GER_NF_gunziD }
+        completion_reward = {
+			add_ideas = GEA_gunkai
+		}
+    }
+
+
+
+	focus = {
+		id = GER_NF_rikugun
+		icon = GFX_goal_generic_army_doctrines
+		x = 26
+		y = 1
+		cost = 5
+		available = {
+			has_country_flag = GER_kaikaku
+		}
+		ai_will_do = {
+			factor = 1
+		}
+        completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 1.0
+				uses = 1
+				category = land_doctrine
+			}
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_kidousen
+		icon = GFX_focus_generic_army_tanks2
+		x = 26
+		y = 2
+		cost = 5
+		mutually_exclusive = { focus = GER_NF_zangousen focus = GER_NF_karyoku }
+		prerequisite = { focus = GER_NF_rikugun }
+        completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = HUN_mobile_corps_doctrine
+				cost_reduction = 1.0
+				uses = 1
+				category = cat_mobile_warfare
+			}
+			add_tech_bonus = {
+				name = HUN_armored_warfare
+				bonus = 0.5
+				uses = 2
+				category = armor
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_kidousenA
+		icon = GFX_goal_generic_army_tanks
+		x = 26
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_NF_kidousen }
+        completion_reward = {
+			add_ideas = UKR_kidousen
+        }
+    }
+
+	focus = {
+		id = GER_NF_kidousenB
+		icon = GFX_focus_generic_combined_arms
+		x = 26
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_NF_kidousenA }
+        completion_reward = {
+			add_ideas = UKR_sensya
+			add_doctrine_cost_reduction = {
+				cost_reduction = 1.0
+				uses = 1
+				category = cat_mass_assault
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_zangousen
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 24
+		y = 2
+		cost = 5
+		mutually_exclusive = { focus = GER_NF_kidousen focus = GER_NF_karyoku }
+		prerequisite = { focus = GER_NF_rikugun }
+        completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = HUN_mobile_corps_doctrine
+				cost_reduction = 1.0
+				uses = 1
+				category = cat_grand_battle_plan
+			}
+			add_tech_bonus = {
+				name = HUN_armored_warfare
+				bonus = 0.5
+				uses = 2
+				category = infantry
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_zangousenA
+		icon = GFX_goal_generic_military_sphere
+		x = 24
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_NF_zangousen }
+        completion_reward = {
+			add_ideas = UKR_zangousen
+        }
+    }
+
+	focus = {
+		id = GER_NF_zangousenB
+		icon = GFX_focus_focus_fra_maquis
+		x = 24
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_NF_zangousenA }
+        completion_reward = {
+			add_ideas = UKR_zangousenB
+			add_doctrine_cost_reduction = {
+				cost_reduction = 1.0
+				uses = 1
+				category = cat_grand_battle_plan
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_karyoku
+		icon = GFX_goal_generic_army_artillery2
+		x = 28
+		y = 2
+		cost = 1
+		mutually_exclusive = { focus = GER_NF_kidousen focus = GER_NF_zangousen }
+		prerequisite = { focus = GER_NF_rikugun }
+        completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = HUN_mobile_corps_doctrine
+				cost_reduction = 1.0
+				uses = 1
+				category = cat_superior_firepower
+			}
+			add_tech_bonus = {
+				name = HUN_armored_warfare
+				bonus = 0.5
+				uses = 2
+				category = artillery
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_karyokuA
+		icon = GFX_focus_secret_rearmament
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_NF_karyoku }
+        completion_reward = {
+			add_ideas = UKR_karyoku
+        }
+    }
+
+	focus = {
+		id = GER_NF_karyokuB
+		icon = GFX_focus_generic_air_defense
+		x = 28
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_NF_karyokuA }
+        completion_reward = {
+			add_ideas = UKR_karyokuB
+			add_doctrine_cost_reduction = {
+				cost_reduction = 1.0
+				uses = 1
+				category = cat_superior_firepower
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_hokyu
+		icon = GFX_focus_SOV_the_road_of_life
+		x = 26
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_NF_karyokuB focus = GER_NF_zangousenB focus = GER_NF_kidousenB }
+        completion_reward = {
+			add_ideas = UKR_hokyuu
+        }
+    }
+
+	focus = {
+		id = GER_NF_kuugun
+		icon = GFX_goal_generic_air_doctrine
+		x = 32
+		y = 1
+		cost = 5
+		available = {
+			has_country_flag = GER_kaikaku
+		}
+		ai_will_do = {
+			factor = 1
+		}
+        completion_reward = {
+			air_experience = 25
+			add_building_construction = {
+				type = air_base
+				level = 2
+				instant_build = yes
+			}
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_sentouki
+		icon = GFX_goal_generic_air_fighter
+		x = 30
+		y = 2
+		cost = 5
+		prerequisite = { focus = GER_NF_kuugun }
+        completion_reward = {
+			add_tech_bonus = {
+				name = JAP_fighter_modernization
+				bonus = 0.5
+				uses = 1
+				category = light_fighter		
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_sentoukiA
+		icon = GFX_goal_generic_air_fighter
+		x = 30
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_NF_sentouki }
+        completion_reward = {
+			add_tech_bonus = {
+				name = JAP_fighter_modernization
+				bonus = 0.5
+				uses = 1
+				category = light_fighter		
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_sentoukiB
+		icon = GFX_goal_generic_air_fighter
+		x = 30
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_NF_sentoukiA }
+        completion_reward = {
+			add_tech_bonus = {
+				name = JAP_fighter_modernization
+				bonus = 0.5
+				uses = 1
+				category = light_fighter		
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_kinsetu
+		icon = GFX_goal_generic_occupy_start_war
+		x = 34
+		y = 2
+		cost = 5
+		prerequisite = { focus = GER_NF_kuugun }
+        completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 0.5
+				uses = 1
+				category = cas_bomber			
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_kinsetuA
+		icon = GFX_goal_generic_occupy_start_war
+		x = 34
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_NF_kinsetu }
+        completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 0.5
+				uses = 1
+				category = cas_bomber			
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_kinsetuB
+		icon = GFX_goal_generic_occupy_start_war
+		x = 34
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_NF_kinsetuA }
+        completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 0.5
+				uses = 1
+				category = cas_bomber			
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_bakugeki
+		icon = GFX_goal_generic_air_bomber
+		x = 32
+		y = 2
+		cost = 5
+		prerequisite = { focus = GER_NF_kuugun }
+        completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 0.5
+				uses = 1
+				category = cat_strategic_bomber
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_bakugekiA
+		icon = GFX_goal_generic_air_bomber
+		x = 32
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_NF_bakugeki }
+        completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 0.5
+				uses = 1
+				category = cat_strategic_bomber
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_bakugekiB
+		icon = GFX_goal_generic_air_bomber
+		x = 32
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_NF_bakugekiA }
+        completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 0.5
+				uses = 1
+				category = cat_strategic_bomber
+			}
+        }
+    }
+
+	focus = {
+		id = GER_NF_kuugunseisin
+		icon = GFX_goal_generic_CAS
+		x = 32
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_NF_sentoukiB focus = GER_NF_bakugekiB focus = GER_NF_kinsetuB }
+        completion_reward = {
+			add_ideas = UKR_kuugun
+        }
+    }
+
+
+}

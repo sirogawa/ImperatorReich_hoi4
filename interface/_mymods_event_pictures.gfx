@@ -1,0 +1,8 @@
+spriteTypes = {
+	#MODportrait
+	spriteType = {
+		name = "GFX_IRnews_event_1"
+		texturefile = "gfx/event_pictures/GFX_IRnews_event_1.png"
+	}
+
+}

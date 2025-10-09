@@ -1,0 +1,250 @@
+﻿add_namespace = mynews
+
+#ミンスク会議
+news_event ={
+	id = mynews.1
+	title = mynews.1.t
+	desc = mynews.1.d
+	picture = GFX_news_event_019
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	hidden = yes
+	option = {
+		name = mynews.1.a
+	}
+}
+
+#バルカン社会主義共和国の崩壊
+news_event ={
+	id = mynews.2
+	title = mynews.2.t
+	desc = mynews.2.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	hidden = yes
+	option = {
+		name = mynews.2.a
+	}
+}
+
+news_event ={
+	id = mynews.3
+	title = mynews.3.t
+	desc = mynews.3.d
+	picture = GFX_news_event_generic_funer
+	major = yesal
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.1.a
+	}
+}
+
+#ロシア領国家独立戦争
+news_event ={
+	id = mynews.4
+	title = mynews.4.t
+	desc = mynews.4.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	hidden = yes
+	option = {
+		name = mynews.4.a
+	}
+}
+
+news_event ={
+	id = mynews.5
+	title = mynews.5.t
+	desc = mynews.5.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	hidden = yes
+	option = {
+		name = mynews.5.a
+	}
+}
+
+#第二次世界大戦
+news_event ={
+	id = mynews.6
+	title = mynews.6.t
+	desc = mynews.6.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	hidden = yes
+	trigger = {	
+		GER = { has_offensive_war_with = ENG }
+		GER = { has_offensive_war_with = FRA }
+		GER = { has_offensive_war_with = WGR }
+	}
+	option = {
+		name = mynews.6.a
+	}
+}
+
+news_event ={
+	id = mynews.7
+	title = mynews.7.t
+	desc = mynews.7.d
+	picture = GFX_news_event_generic_funer
+	major = yesal
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.7.a
+	}
+}
+
+news_event ={
+	id = mynews.8
+	title = mynews.8.t
+	desc = mynews.8.d
+	picture = GFX_news_event_ger_civil_war
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.8.a
+	}
+}
+
+news_event ={
+	id = mynews.9
+	title = mynews.9.t
+	desc = mynews.9.d
+	picture = GFX_news_event_herman_goring
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.9.a
+	}
+}
+
+news_event ={
+	id = mynews.10
+	title = mynews.10.t
+	desc = mynews.10.d
+	picture = GFX_news_event_herman_goring
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.10.a
+	}
+}
+
+news_event ={
+	id = mynews.11
+	title = mynews.11.t
+	desc = mynews.11.d
+	picture = GFX_news_event_polish_army
+	
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.11.a
+	}
+}
+
+news_event ={
+	id = mynews.12
+	title = mynews.12.t
+	desc = mynews.12.d
+	picture = GFX_news_event_polish_army
+	
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.12.a
+	}
+}
+
+news_event ={
+	id = mynews.13
+	title = mynews.13.t
+	desc = mynews.13.d
+	picture = GFX_news_event_herman_goring
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.13.a
+	}
+}
+
+news_event ={
+	id = mynews.14
+	title = mynews.14.t
+	desc = mynews.14.d
+	picture = GFX_news_event_herman_goring
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.14.a
+	}
+}
+
+news_event ={
+	id = mynews.15
+	title = mynews.15.t
+	desc = mynews.15.d
+	picture = GFX_IRnews_event_1
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.15.a
+	}
+}
+
+news_event ={
+	id = mynews.16
+	title = mynews.16.t
+	desc = mynews.16.d
+	picture = GFX_news_event_001
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.16.a
+	}
+}
+
+news_event ={
+	id = mynews.17
+	title = mynews.17.t
+	desc = mynews.17.d
+	picture = GFX_news_event_002
+	major = yes
+	fire_only_once = yes
+	fire_for_sender = yes
+	is_triggered_only = yes
+	option = {
+		name = mynews.17.a
+	}
+}

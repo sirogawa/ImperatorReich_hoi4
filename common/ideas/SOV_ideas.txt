@@ -1,0 +1,818 @@
+ideas = {
+	country = {
+
+		SOV_yoseatume = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = ger_revive_the_kaiserreich
+
+			modifier = {
+				attack_bonus_against = -0.50
+				defense_bonus_against = -0.50
+			}
+		}
+
+		SOV_koukyouzigyou = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+
+		SOV_tegata = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				consumer_goods_factor = -0.15
+				stability_factor = -0.10
+			}
+		}
+
+		SOV_kouritukaA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.2
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		SOV_kouritukaB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				line_change_production_efficiency_factor = 0.15
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		SOV_kouritukaC = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				production_factory_start_efficiency_factor = 0.2
+				production_factory_efficiency_gain_factor = 0.15
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		SOV_gunzyuyuusen = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		SOV_minzyuyuusen = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		SOV_koutei = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  SOV_the_true_tsars
+
+			modifier = {
+			}
+		}
+
+		SOV_nougyou = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_agrarian_reform
+
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = -0.01
+			}
+		}
+
+		SOV_nougyouA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_agrarian_reform
+
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		SOV_nougyouB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_goods_red_bonus
+
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.03
+				production_lack_of_resource_penalty_factor = -0.02
+			}
+		}
+
+		SOV_sangyou = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_industrial_concern_1
+
+			modifier = {
+				forced_surrender_limit = 0.03
+				stability_factor = 0.02
+				production_speed_arms_factory_factor = 0.02
+				production_speed_industrial_complex_factor = 0.03
+			}
+		}
+
+		SOV_sangyouA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ARG_construction_guilds
+
+			modifier = {
+				forced_surrender_limit = 0.03
+				stability_factor = 0.02
+				production_speed_arms_factory_factor = 0.03
+				production_speed_industrial_complex_factor = 0.04
+			}
+		}
+
+		SOV_rikugun = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ast_volunteer_defence_corps
+
+			modifier = {
+				org_loss_when_moving = 0.002
+				army_core_attack_factor = 0.002
+				army_core_defence_factor = 0.002
+			}			
+		}
+
+		SOV_rikugunA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ast_volunteer_defence_corps
+
+			modifier = {
+				org_loss_when_moving = 0.002
+				army_core_attack_factor = 0.002
+				army_core_defence_factor = 0.002
+				supply_consumption_factor = -0.005
+			}			
+		}
+
+		SOV_rikugunB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ast_volunteer_defence_corps
+
+			modifier = {
+				org_loss_when_moving = 0.002
+				army_core_attack_factor = 0.002
+				army_core_defence_factor = 0.002
+				supply_consumption_factor = -0.005
+				dig_in_speed_factor = 0.004
+				max_dig_in = 0.3
+			}			
+		}
+
+		SOV_rikugunC = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ast_volunteer_defence_corps
+
+			modifier = {
+				org_loss_when_moving = -0.002
+				army_core_attack_factor = 0.002
+				army_core_defence_factor = 0.002
+				supply_consumption_factor = -0.005
+				dig_in_speed_factor = 0.004
+				max_dig_in = 0.3
+
+				army_org = 0.002
+				army_morale = 0.2
+				army_speed_factor = 0.2
+			}			
+		}
+
+		SOV_soubi = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_war_preparation
+
+			modifier = {
+			}
+			equipment_bonus = {
+				medium_tank_equipment = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}	
+			equipment_bonus = {
+				motorized_equipment_1 = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+
+		SOV_soubiA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_war_preparation
+
+			modifier = {
+			}	
+			equipment_bonus = {
+				medium_tank_equipment = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				motorized_equipment_1 = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}	
+			equipment_bonus = {
+				infantry = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}	
+		}
+
+		
+		SOV_soubiB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_war_preparation
+
+			modifier = {
+			}			
+			equipment_bonus = {
+				medium_tank_equipment = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				motorized_equipment_1 = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				infantry = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				artillery_equipment_short = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+
+		SOV_gunzyu = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  SOV_russian_corporate_state_ccp_sov_compatibility
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.07
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		SOV_gunzyuA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  SOV_russian_corporate_state_ccp_sov_compatibility
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_factory_max_efficiency_factor = 0.06
+			}
+		}
+
+		SOV_gunzyuB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  SOV_russian_corporate_state_ccp_sov_compatibility
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_factory_max_efficiency_factor = 0.06
+				production_factory_max_efficiency_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.05
+				conscription_factor = 0.15
+			}
+		}
+		
+		SOV_gunzyuC = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  SOV_russian_corporate_state_ccp_sov_compatibility
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_factory_max_efficiency_factor = 0.06
+				production_factory_max_efficiency_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.05
+				conscription_factor = 0.15
+				research_speed_factor = 0.03
+			}
+		}
+
+		SOV_gunzyuD = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  SOV_russian_corporate_state_ccp_sov_compatibility
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_factory_max_efficiency_factor = 0.06
+				production_factory_max_efficiency_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.05
+				conscription_factor = 0.15
+				research_speed_factor = 0.05
+			}
+		}
+
+		SOV_gunzyuE = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  SOV_russian_corporate_state_ccp_sov_compatibility
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_factory_max_efficiency_factor = 0.06
+				production_factory_max_efficiency_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.05
+				conscription_factor = 0.15
+				research_speed_factor = 0.05
+				production_speed_dockyard_factor = 0.15
+				industrial_capacity_dockyard = 0.15
+			}
+		}
+
+		SOV_kukidou = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_carrier_bonus
+
+			modifier = {
+				sortie_efficiency = 0.2
+			}
+			equipment_bonus = {
+				ship_hull_carrier = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+		}
+
+		SOV_kukidouA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_carrier_bonus
+
+			modifier = {
+				sortie_efficiency = 0.3
+				screening_efficiency = 0.2
+				navy_screen_defence_factor = 0.2
+			}
+			equipment_bonus = {
+				ship_hull_carrier = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				ship_hull_cruiser = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+		}
+
+		SOV_kukidouB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_carrier_bonus
+
+			modifier = {
+				sortie_efficiency = 0.3
+				screening_efficiency = 0.2
+				navy_screen_defence_factor = 0.3
+				convoy_escort_efficiency = 0.2
+			}
+			equipment_bonus = {
+				ship_hull_carrier = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				ship_hull_cruiser = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				ship_hull_light = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+		}
+
+		SOV_kukidouC = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_carrier_bonus
+
+			modifier = {
+				sortie_efficiency = 0.3
+				screening_efficiency = 0.2
+				navy_screen_defence_factor = 0.3
+				convoy_escort_efficiency = 0.2
+				navy_casualty_on_sink = -0.1
+				navy_casualty_on_hit = -0.1
+			}
+			equipment_bonus = {
+				ship_hull_carrier = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				ship_hull_cruiser = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				ship_hull_light = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+		}
+
+		SOV_tusyou = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_submarines
+
+			modifier = {
+				navy_submarine_attack_factor = 0.07
+				navy_submarine_defence_factor = 0.07
+				navy_submarine_detection_factor = 0.07
+			}
+		}
+
+		SOV_tusyouA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_submarines
+
+			modifier = {
+				navy_submarine_attack_factor = 0.07
+				navy_submarine_defence_factor = 0.07
+				navy_submarine_detection_factor = 0.07
+				naval_torpedo_hit_chance_factor = 0.1
+			}
+		}
+
+		SOV_tusyouB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_submarines
+
+			modifier = {
+				navy_submarine_attack_factor = 0.07
+				navy_submarine_defence_factor = 0.07
+				navy_submarine_detection_factor = 0.07
+				naval_torpedo_hit_chance_factor = 0.1
+				navy_max_range = 0.5
+				naval_torpedo_cooldown_factor = -0.2
+			}
+			equipment_bonus = {
+				ship_hull_cruiser_submarine = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				ship_hull_fleet_submarine = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+		}
+
+		SOV_tusyouC = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  generic_navy_submarines
+
+			modifier = {
+				navy_submarine_attack_factor = 0.07
+				navy_submarine_defence_factor = 0.07
+				navy_submarine_detection_factor = 0.07
+				naval_torpedo_hit_chance_factor = 0.1
+				navy_max_range = 0.5
+				naval_torpedo_cooldown_factor = -0.2
+				navy_casualty_on_hit = -0.1
+			}
+			equipment_bonus = {
+				ship_hull_cruiser_submarine = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				ship_hull_fleet_submarine = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+		}
+
+
+		SOV_senkan = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ast_volunteer_defence_corps
+
+			modifier = {
+				navy_capital_ship_attack_factor = 0.07
+				navy_capital_ship_defence_factor = 0.07
+			}		
+			equipment_bonus = {
+				ship_hull_super_heavy_1 = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}	
+		}
+
+		SOV_senkanA = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ast_volunteer_defence_corps
+
+			modifier = {
+				navy_capital_ship_attack_factor = 0.07
+				navy_capital_ship_defence_factor = 0.07
+				refit_speed = 0.2
+				refit_ic_cost = -0.2
+			}		
+			equipment_bonus = {
+				ship_hull_super_heavy_1 = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}	
+		}
+
+		SOV_senkanB = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture =  ast_volunteer_defence_corps
+
+			modifier = {
+				navy_capital_ship_attack_factor = 0.07
+				navy_capital_ship_defence_factor = 0.07
+				refit_speed = 0.2
+				refit_ic_cost = -0.2
+				navy_anti_air_attack = 0.5
+			}		
+			equipment_bonus = {
+				ship_hull_super_heavy_1 = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}	
+		}
+
+	}
+}

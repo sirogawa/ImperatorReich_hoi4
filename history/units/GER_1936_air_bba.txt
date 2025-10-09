@@ -1,0 +1,176 @@
+
+### Air oob
+air_wings = {
+	### I. Luftkreiskommando -- Konigsberg ###
+	763 = { 
+		# Jagdgeschwader 232 	
+		small_plane_airframe_0 =  {		# He 51
+			owner = "GER" 
+			amount = 40
+			version_name = "ハインケル He51"
+		}
+		name = "第232戦闘航空団"
+	}
+
+	### II. Luftkreiskommando -- Berlin ###
+	64 = { 
+		# Jagdgeschwader 132 'Richtofen'		
+		small_plane_airframe_0 =  {		# Ar 68
+			owner = "GER" 
+			amount = 80
+			version_name = "ハインケル He51"
+		}
+		name = "第132戦闘航空団"
+		ace={ # Order is important. Ace will be assigned to the wing above (fighter_equipment_0).
+			modifier="fighter_genius"
+			name="エーリヒ"
+			surname="ハルトマン"
+			callsign="ブービ"
+			portrait=1 # Pick random index here, or make special GFX_GER_ace_Erich_Hartmann to override.
+		}
+		# Kampfgeschwader 153		
+		medium_plane_airframe_0 = {		# Do 23
+			owner = "GER" 
+			amount = 80
+			version_name = "ドルニエ Do 23"
+		}
+		medium_plane_airframe_0 = {		# Ju 86
+			owner = "GER" 
+			amount = 40
+			version_name = "ユンカース Ju 86"
+		}
+		name = "第153爆撃航空団"
+		# TODO: REMOVE THIS LATER ???
+		transport_plane_equipment_1 = {
+			owner = "GER" 
+			amount = 80
+		}
+	}
+
+	### III. Luftkreiskommando -- Breslau ###
+	66 = { 
+		# Kampfgeschwader 253 'General Wever'		
+		medium_plane_airframe_0 = {		# He 45 or Do 23 ?
+			owner = "GER" 
+			amount = 60
+			version_name = "ドルニエ Do 23"
+		}
+		name = "第253爆撃航空団"
+		medium_plane_airframe_0 = {		# He 45 or Do 23 ?
+			owner = "GER" 
+			amount = 60
+			version_name = "ドルニエ Do 23"
+		}
+		# Sturzkampfgeschwader 162		
+		small_plane_cas_airframe_0 =  {			# Hs 123
+			owner = "GER" 
+			amount = 80
+			version_name = "ヘンシェル Hs 123"
+		}
+		name = "第162急降下爆撃航空団"	
+	}
+
+	### IV. Luftkreiskommando -- Kassel ###
+	57 = { 
+		# Jagdgeschwader 134 'Horst Wessel'		
+		small_plane_airframe_0 =  {		# He 51 # Ar 68
+			owner = "GER" 
+			amount = 60
+			version_name = "ハインケル He51"
+		}
+		name = "第134戦闘航空団"
+		small_plane_airframe_0 =  {		# He 51 # Ar 68
+			owner = "GER" 
+			amount = 60
+			version_name = "ハインケル He51"
+		}
+		# Kampfgeschwader 152 'Hindenburg'	
+		medium_plane_airframe_0 = {		# Do 23
+			owner = "GER" 
+			amount = 80
+			version_name = "ドルニエ Do 23"
+		}
+		name = "第152爆撃航空団"
+		# Kampfgeschwader 155	
+		medium_plane_airframe_0 = {		# He 45 or Do 23 ? (light bomber)
+			owner = "GER" 
+			amount = 80
+			version_name = "ドルニエ Do 23"
+		}
+		name = "第155爆撃航空団"
+	}
+
+	### V. Luftkreiskommando -- Munich ###
+	52 = { 
+		# Jagdgeschwader 136		
+		small_plane_airframe_0 =  {		# He 51
+			owner = "GER" 
+			amount = 40
+			version_name = "ハインケル He51"
+		}
+		name = "第136戦闘航空団"
+		# Kampfgeschwader 154	
+		medium_plane_airframe_0 = {		# Do 23
+			owner = "GER" 
+			amount = 80
+			version_name = "ドルニエ Do 23"
+		}
+		name = "第154爆撃航空団"
+	}
+
+	### VI. Luftkreiskommando -- Kiel ###
+	58 = { 
+		# K端stenfliegergruppe 106		
+		small_plane_naval_bomber_airframe_1 =  {		# He 59, Do 18
+			owner = "GER" 
+			amount = 72
+			version_name = "ドルニエ Do 22"
+		}
+		name = "第106沿岸航空部隊"
+		# K端stenfliegergruppe 206
+	}
+}
+
+#########################
+## STARTING PRODUCTION ##
+#########################
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_airframe_1
+			creator = "GER" 
+			version_name = "メッサーシュミット Bf109 Ｄ"
+		}
+		requested_factories = 1
+		progress = 0.15
+		efficiency = 50
+		industrial_manufacturer = mio:GER_messerschmitt_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_cas_airframe_1
+			creator = "GER" 
+			version_name = "ユンカース Ju 87"
+		}
+		requested_factories = 1
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:GER_junkers_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = medium_plane_airframe_1
+			creator = "GER" 
+			version_name = "ハインケル He111"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:GER_heinkel_organization
+	}
+}
+
+#####################

@@ -1,0 +1,643 @@
+focus_tree = {
+	id = GEC_focus
+	
+	country = {    
+		factor = 0
+		modifier = {
+			add = 20
+			tag = GEC
+		}
+	}    
+	
+
+	default = no
+
+	continuous_focus_position = { x = 20 y = 1200 }
+
+
+
+	focus = {  #ヒムラー
+		id = GEC_NF_one    
+		icon = GFX_focus_TUR_the_sun_language_theory
+		x = 10    
+		y = 3
+		cost = 3
+		available = {
+			is_subject = no
+			has_full_control_of_state = 65
+			has_full_control_of_state = 59
+			has_full_control_of_state = 58
+		}
+		prerequisite = { focus = GEC_NF_naisenB }
+        completion_reward = {
+			custom_effect_tooltip = "ドイツは騎士団により復活する"
+			hidden_effect = {
+				add_state_core = 52
+				add_state_core = 50
+				add_state_core = 53
+				add_state_core = 42
+				add_state_core = 55
+				add_state_core = 51
+				add_state_core = 56
+				add_state_core = 57
+				add_state_core = 59
+				add_state_core = 58
+				add_state_core = 60
+				add_state_core = 61
+				add_state_core = 62
+				add_state_core = 63
+				add_state_core = 64
+				add_state_core = 65
+				add_state_core = 66
+				add_state_core = 67
+				add_state_core = 68
+				add_state_core = 5
+				add_state_core = 763
+				add_state_core = 85
+				add_state_core = 807
+				add_state_core = 86
+				add_state_core = 42
+				add_state_core = 28
+				add_state_core = 54
+				add_state_core = 909
+				add_state_core = 910
+				add_state_core = 911
+				every_controlled_state = {
+					set_variable = { FROM.remove_core_target_state = THIS }
+					for_each_scope_loop = {
+						array = FROM.remove_core_target_statecore_countries
+						remove_state_core = FROM.remove_core_target_state
+					}
+				}
+				clear_variable = FROM.remove_core_target_state
+				annex_country = { target = GEA transfer_troops = yes }
+				annex_country = { target = GEB transfer_troops = yes }
+				annex_country = { target = GER transfer_troops = yes }
+				country_event = {
+					id = GERibents.11
+					days = 1
+				}
+			}
+			set_rule = { can_create_factions = yes }
+			create_faction = "世界ドイツ民族革命派"
+        }
+    }
+
+	focus = {
+		id = GEC_NF_A
+		icon = GFX_focus_ETH_the_heroes_of_ethiopa
+		x = 10
+		y = 0
+		cost = 0
+		available = {
+			is_ai = no 
+			is_subject = no
+		}
+        completion_reward = {
+			set_cosmetic_tag = GEC_MINZOKU
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+
+			hidden_effect ={
+				add_popularity = {
+					ideology = fascism 
+					popularity = 0.3
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_naisenA
+		icon = GFX_focus_ger_oppose_hitler
+		x = 10
+		y = 1
+		cost = 1
+		prerequisite = { focus = GEC_NF_A }
+        completion_reward = {
+			add_ideas = GEB_naisen
+		}
+    }
+
+	focus = {
+		id = GEC_NF_naisenB
+		icon = GFX_focus_ETH_peacekeeping_forces
+		x = 10
+		y = 2
+		cost = 1
+		prerequisite = { focus = GEC_NF_naisenA }
+        completion_reward = {
+			country_event = {
+				id = GEBibents.3
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbi
+		icon = GFX_focus_ger_oppose_hitler
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = GEC_NF_one }
+        completion_reward = {
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiA
+		icon = GFX_focus_SOV_organize_wreckers
+		x = 8
+		y = 5
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbi }
+        completion_reward = {
+			add_tech_bonus = {
+				name = GER_four_year_plan
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiAA
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 7
+		y = 6
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiA }
+        completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiAB
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiA }
+        completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiAC
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 7
+		y = 7
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiAA }
+        completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiAD
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 9
+		y = 7
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiAB }
+        completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiAE
+		icon = GFX_focus_generic_industry_3
+		x = 8
+		y = 8
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiAC focus = GEC_NF_zyunbiAD }
+        completion_reward = {
+			add_tech_bonus = {
+				name = GER_four_year_plan
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+			add_ideas = GER_grosraumwirtschaft
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiB
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 12
+		y = 5
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbi }
+        completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiBA
+		icon = GFX_goal_generic_army_tanks
+		x = 11
+		y = 6
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiB }
+		mutually_exclusive = { focus = GEC_NF_zyunbiBB }
+        completion_reward = {
+			add_ideas = GEA_kidou
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiBB
+		icon = GFX_focus_generic_combined_arms
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiB }
+		mutually_exclusive = { focus = GEC_NF_zyunbiBA }
+        completion_reward = {
+			add_ideas = GEA_karyoku
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiBC
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 7
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiBA focus = GEC_NF_zyunbiBB }
+        completion_reward = {
+			add_ideas = GEA_tyouhei
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiBD
+		icon = GFX_focus_generic_fascist_troops
+		x = 12
+		y = 8
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiBC }
+        completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 1.0
+				uses = 2
+				category = land_doctrine
+			}
+		}
+    }
+
+	focus = {
+		id = GEC_NF_zyunbiC
+		icon = GFX_focus_POL_sanation_right
+		x = 10
+		y = 9
+		cost = 10
+		prerequisite = { focus = GEC_NF_zyunbiAE }
+		prerequisite = { focus = GEC_NF_zyunbiBD }
+        completion_reward = {
+		}
+    }
+
+
+
+
+
+	focus = {
+		id = GEC_NF_B
+		icon = GFX_focus_ITA_milizia_marittima_di_artiglieria
+		x = 30
+		y = 0
+		cost = 0
+		available = {
+			is_ai = no 
+			is_subject = no
+			focus = GEC_NF_A
+		}
+        completion_reward = {
+			set_cosmetic_tag = GEC_MINZOKU
+		}
+    }
+
+	focus = {
+		id = GEC_NF_naisenBA
+		icon = GFX_focus_ger_oppose_hitler
+		x = 30
+		y = 1
+		cost = 1
+		prerequisite = { focus = GEC_NF_B }
+        completion_reward = {
+			add_ideas = GEB_naisen
+		}
+    }
+
+	focus = {
+		id = GEC_NF_naisenBB
+		icon = GFX_focus_secret_rearmament
+		x = 30
+		y = 2
+		cost = 1
+		prerequisite = { focus = GEC_NF_naisenBA }
+        completion_reward = {
+			country_event = {
+				id = GEBibents.3
+			}
+		}
+    }
+
+	focus = {  #海軍
+        id = GEC_NF_oneB
+		icon = GFX_focus_TUR_the_sun_language_theory
+		x = 30    
+		y = 3
+		cost = 3
+		available = {
+			is_subject = no
+			has_full_control_of_state = 65
+		    has_full_control_of_state = 59
+			has_full_control_of_state = 58
+		}
+		prerequisite = { focus = GEC_NF_naisenBB }
+		completion_reward = {
+			custom_effect_tooltip = "ドイツはドイツ海軍によって安定化する"
+			hidden_effect = {
+				add_state_core = 52
+				add_state_core = 50
+				add_state_core = 53
+				add_state_core = 42
+				add_state_core = 55
+				add_state_core = 51
+				add_state_core = 56
+				add_state_core = 57
+				add_state_core = 59
+				add_state_core = 58
+				add_state_core = 60
+				add_state_core = 61
+				add_state_core = 62
+				add_state_core = 63
+				add_state_core = 64
+				add_state_core = 65
+				add_state_core = 66
+				add_state_core = 67
+				add_state_core = 68
+				add_state_core = 5
+				add_state_core = 763
+				add_state_core = 85
+				add_state_core = 807
+				add_state_core = 86
+				add_state_core = 42
+				add_state_core = 28
+				add_state_core = 54
+				add_state_core = 909
+				add_state_core = 910
+				add_state_core = 911
+				every_controlled_state = {
+					set_variable = { FROM.remove_core_target_state = THIS }
+					for_each_scope_loop = {
+						array = FROM.remove_core_target_statecore_countries
+						remove_state_core = FROM.remove_core_target_state
+					}
+				}
+				clear_variable = FROM.remove_core_target_state
+				annex_country = { target = GEA transfer_troops = yes }
+				annex_country = { target = GEB transfer_troops = yes }
+				annex_country = { target = GER transfer_troops = yes }
+				country_event = {
+					id = GERibents.10
+					days = 1
+				}
+			}
+		}
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+

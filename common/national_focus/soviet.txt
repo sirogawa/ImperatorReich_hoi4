@@ -1,0 +1,2248 @@
+focus_tree = {
+	id = SOV_focus
+	
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = SOV
+		}
+	}
+	
+
+	default = no
+
+	continuous_focus_position = { x = 2500 y = 1200 }
+    
+	#御前会議
+	focus = {
+		id = SOV_NF_gozen
+		icon = GFX_focus_POL_cossack_king
+		x = 5
+		y = 0
+		cost = 1
+        completion_reward = {
+			political_power_factor = 0.15
+			country_event = {
+				id = SOVibents.6
+			}
+        }
+    }
+
+
+	#帝政の維持
+	focus = {
+		id = SOV_NF_one
+		icon = GFX_focus_POL_cossack_king
+		mutually_exclusive = { focus = SOV_NF_kouteihakennryokuwohaki focus = SOV_NF_kyousannzyugi }
+		prerequisite = { focus = SOV_NF_gozen }
+		x = 10
+		y = 1
+		cost = 1
+		available = {
+			always = no
+		}
+		bypass = {
+			has_country_flag = SOV_KETUDAN
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = yes
+        completion_reward = {
+        }
+    }
+
+	#帝政派が完全に権力を掌握
+	focus = {
+		id = SOV_NF_kennryokusyouaku
+		icon = GFX_focus_rom_royal_dictatorship
+		prerequisite = { focus = SOV_NF_one }
+		x = 10
+		y = 2
+		cost = 5
+        completion_reward = {
+			political_power_factor = 0.15
+			add_popularity = {
+				ideology = neutrality 
+				popularity = 1.0
+			}
+			hidden_effect = {
+				country_event = { id = SOVibents.3 days = 7 }
+			}
+        }
+    }
+
+	#帝国宰相の任命
+	focus = {
+		id = SOV_NF_saisyouninnmei
+		icon = GFX_focus_GRE_metaxism
+		prerequisite = { focus = SOV_NF_kennryokusyouaku focus = SOV_NF_rikkennsyugi }
+		x = 6
+		y = 3
+		cost = 5
+        completion_reward = {
+			political_power_factor = 0.15
+			country_event = { 
+				id = SOVibents.1 
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_sangyouA
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = SOV_NF_kennryokusyouaku focus = SOV_NF_rikkennsyugi }
+		x = 10
+		y = 3
+		cost = 5
+        completion_reward = {
+        }
+    }
+
+	focus = {
+		id = SOV_NF_sangyouAA
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_NF_sangyouA }
+		x = 9
+		y = 4
+		cost = 5
+        completion_reward = {
+			add_ideas = SOV_sangyou
+        }
+    }
+
+	focus = {
+		id = SOV_NF_sangyouAB
+		icon = GFX_focus_generic_low_cost_housing
+		prerequisite = { focus = SOV_NF_sangyouAA }
+		x = 9
+		y = 5
+		cost = 5
+        completion_reward = {
+			#「ロシアの工業化」ディシジョンを表示
+        }
+    }
+
+	focus = {
+		id = SOV_NF_sangyouAC
+		icon = GFX_focus_SOV_organize_wreckers
+		prerequisite = { focus = SOV_NF_sangyouAB }
+		x = 9
+		y = 6
+		cost = 5
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_sangyou
+				add_idea = SOV_sangyouA
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_sangyouBA
+		icon = GFX_focus_generic_agricultural_subsidies
+		prerequisite = { focus = SOV_NF_sangyouA }
+		x = 11
+		y = 4
+		cost = 5
+        completion_reward = {
+			add_ideas = SOV_nougyou
+        }
+    }
+
+	focus = {
+		id = SOV_NF_sangyouBB
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = SOV_NF_sangyouBA }
+		x = 11
+		y = 5
+		cost = 5
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_nougyou
+				add_idea = SOV_nougyouA
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_sangyouBC
+		icon = GFX_goal_continuous_increase_nu
+		prerequisite = { focus = SOV_NF_sangyouBB }
+		x = 11
+		y = 6
+		cost = 5
+        completion_reward = {
+			#swap_ideas = {
+			#	remove_idea = SOV_nougyouA
+			#	add_idea = SOV_nougyouB
+			#}
+        }
+    }
+
+	#唯一の覇権国家
+	focus = {
+		id = SOV_NF_haken
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = SOV_NF_kouteisineitai }
+		x = 8
+		y = 9
+		cost = 5
+        completion_reward = { 
+			add_ideas = SOV_hakenkoku
+        }
+    }
+
+	#作戦計画0号
+	focus = {
+		id = SOV_NF_sakusen0
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_gaikou }
+		x = -2
+		y = 11
+		cost = 1
+		available = {
+			has_country_flag = SOV_GUNZIKAIKAKUED
+		}
+        completion_reward = { 
+        }
+    }
+
+	#外交政策
+	focus = {
+		id = SOV_NF_gaikou
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_haken focus = SOV_NF_renpouka focus = SOV_NF_gunkakumeiDB }
+		x = 5
+		y = 10
+		cost = 1
+		available = {
+			has_country_flag = SOV_GUNZIKAIKAKUED
+		}
+        completion_reward = { 
+        }
+    }
+
+	#外交計画0号
+	focus = {
+		id = SOV_NF_gaikou0
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_gaikou }
+		x = 12
+		y = 11
+		cost = 5
+		available = {
+			has_country_flag = SOV_GUNZIKAIKAKUED
+		}
+        completion_reward = { 
+        }
+    }
+
+	#外交計画1号
+	focus = {
+		id = SOV_NF_gaikou1
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_gaikou0 }
+		x = 9
+		y = 12
+		cost = 5
+        completion_reward = { 
+        }
+    }
+
+	#外交計画2号
+	focus = {
+		id = SOV_NF_gaikou2
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_gaikou0 }
+		x = 16
+		y = 12
+		cost = 1
+        completion_reward = { 
+			PRC = { add_opinion_modifier = { target = ROOT modifier = SOV_gaikousei } }
+			add_opinion_modifier = { target = PRC modifier = SOV_gaikousei }
+        }
+    }
+
+	#外交計画2A号
+	focus = {
+		id = SOV_NF_gaikou2A
+		icon = GFX_focus_chi_cooperation_with_the_communists
+		prerequisite = { focus = SOV_NF_gaikou2 }
+		mutually_exclusive = { focus = SOV_NF_gaikou2B }
+		x = 15
+		y = 13
+		cost = 1
+        completion_reward = { 
+			CHI = { add_opinion_modifier = { target = ROOT modifier = SOV_gaikousei } }
+			add_opinion_modifier = { target = CHI modifier = SOV_gaikousei }
+        }
+    }
+
+	#外交計画2B号
+	focus = {
+		id = SOV_NF_gaikou2B
+		icon = GFX_focus_chi_cooperation_with_the_nationalists
+		prerequisite = { focus = SOV_NF_gaikou2 }
+		mutually_exclusive = { focus = SOV_NF_gaikou2A }
+		x = 17
+		y = 13
+		cost = 1
+        completion_reward = { 
+        }
+    }
+
+	#外交計画1号の達成
+	focus = {
+		id = SOV_NF_gaikou2T
+		icon = GFX_focus_chi_reach_out_to_france
+		prerequisite = { focus = SOV_NF_gaikou2B focus = SOV_NF_gaikou2A }
+		x = 16
+		y = 14
+		cost = 5
+        completion_reward = { 
+        }
+    }
+
+	#外交計画1A号
+	focus = {
+		id = SOV_NF_gaikou1A
+		icon = GFX_focus_chi_british_cooperation
+		prerequisite = { focus = SOV_NF_gaikou1 }
+		x = 7
+		y = 13
+		cost = 5
+        completion_reward = { 
+			ENG = { add_opinion_modifier = { target = ROOT modifier = SOV_gaikousei } }
+			add_opinion_modifier = { target = ENG modifier = SOV_gaikousei }
+        }
+    }
+
+	#外交計画1B号
+	focus = {
+		id = SOV_NF_gaikou1B
+		icon = GFX_focus_chi_reach_out_to_france
+		prerequisite = { focus = SOV_NF_gaikou1 }
+		x = 9
+		y = 13
+		cost = 5
+        completion_reward = { 
+			FRA = { add_opinion_modifier = { target = ROOT modifier = SOV_gaikousei } }
+			add_opinion_modifier = { target = FRA modifier = SOV_gaikousei }
+        }
+    }
+
+	#外交計画1号の達成
+	focus = {
+		id = SOV_NF_gaikou1T
+		icon = GFX_focus_chi_reach_out_to_france
+		prerequisite = { focus = SOV_NF_gaikou1C }
+		prerequisite = { focus = SOV_NF_gaikou1B }
+		prerequisite = { focus = SOV_NF_gaikou1A }
+		x = 9
+		y = 14
+		cost = 5
+        completion_reward = { 
+        }
+    }
+
+	#外交計画1C号
+	focus = {
+		id = SOV_NF_gaikou1C
+		icon = GFX_focus_chi_mission_to_the_us
+		prerequisite = { focus = SOV_NF_gaikou1 }
+		x = 11
+		y = 13
+		cost = 5
+        completion_reward = { 
+			USA = { add_opinion_modifier = { target = ROOT modifier = SOV_gaikousei } }
+			add_opinion_modifier = { target = USA modifier = SOV_gaikousei }
+        }
+    }
+
+	#作戦計画1号
+	focus = {
+		id = SOV_NF_sakusen1
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_sakusen0 }
+		x = -5
+		y = 12
+		cost = 5
+		available = {
+			NOT = { has_completed_focus = SOV_NF_haken }
+		}
+        completion_reward = { 
+			create_wargoal = {
+				type = take_state_focus
+				target = FIN
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#作戦計画1A号
+	focus = {
+		id = SOV_NF_sakusen1A
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_sakusen1 }
+		x = -5
+		y = 13
+		cost = 5
+        completion_reward = { 
+			create_wargoal = {
+				type = take_state_focus
+				target = LAT
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#作戦計画1号の達成
+	focus = {
+		id = SOV_NF_sakusen1T
+		icon = GFX_goal_generic_attack_allies
+		prerequisite = { focus = SOV_NF_sakusen1B focus = SOV_NF_sakusen1A focus = SOV_NF_sakusen1C }
+		x = -5
+		y = 14
+		cost = 5
+        completion_reward = { 
+        }
+    }
+
+	#作戦計画1B号
+	focus = {
+		id = SOV_NF_sakusen1B
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_sakusen1 }
+		x = -7
+		y = 13
+		cost = 5
+        completion_reward = { 
+			create_wargoal = {
+				type = take_state_focus
+				target = LIT
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#作戦計画1C号
+	focus = {
+		id = SOV_NF_sakusen1C
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_sakusen1 }
+		x = -3
+		y = 13
+		cost = 5
+        completion_reward = { 
+			create_wargoal = {
+				type = take_state_focus
+				target = EST
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#作戦計画2号
+	focus = {
+		id = SOV_NF_sakusen2
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = SOV_NF_sakusen0 }
+		x = 1
+		y = 12
+		cost = 5
+        completion_reward = { 
+        }
+    }
+
+	#作戦計画2A号
+	focus = {
+		id = SOV_NF_sakusen2A
+		icon = GFX_focus_attack_britain
+		prerequisite = { focus = SOV_NF_sakusen2 }
+		x = -1
+		y = 13
+		cost = 5
+        completion_reward = { 
+			create_wargoal = {
+				type = take_state_focus
+				target = ENG
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#作戦計画2B号
+	focus = {
+		id = SOV_NF_sakusen2B
+		icon = GFX_focus_attack_france
+		prerequisite = { focus = SOV_NF_sakusen2 }
+		x = 1
+		y = 13
+		cost = 5
+        completion_reward = { 
+			create_wargoal = {
+				type = take_state_focus
+				target = FRA
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#作戦計画2号の達成
+	focus = {
+		id = SOV_NF_sakusen2T
+		icon = GFX_goal_generic_attack_allies
+		prerequisite = { focus = SOV_NF_sakusen2B focus = SOV_NF_sakusen2A focus = SOV_NF_sakusen2C }
+		x = 1
+		y = 14
+		cost = 5
+        completion_reward = { 
+        }
+    }
+
+	#作戦計画2C号
+	focus = {
+		id = SOV_NF_sakusen2C
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SOV_NF_sakusen2 }
+		x = 3
+		y = 13
+		cost = 5
+        completion_reward = { 
+			create_wargoal = {
+				type = take_state_focus
+				target = USA
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#作戦計画3号
+	focus = {
+		id = SOV_NF_sakusen3
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SOV_NF_sakusen2T focus = SOV_NF_sakusen1T focus = SOV_NF_gaikou1T focus = SOV_NF_gaikou2T }
+		x = 5
+		y = 15
+		cost = 3
+        completion_reward = { 
+        }
+    }
+
+	#日出ずる国への復讐
+	focus = {
+		id = SOV_NF_nitirosensou
+		icon = GFX_focus_AST_war_japan
+		prerequisite = { focus = SOV_NF_sakusen3 }
+		x = 4
+		y = 16
+		cost = 3
+        completion_reward = {  #国民精神「日露戦争の復讐」
+			create_wargoal = {
+				type = take_state_focus
+				target = JAP
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#ドイツ統一戦争
+	focus = {
+		id = SOV_NF_touitu
+		icon = GFX_focus_ger_oppose_hitler
+		prerequisite = { focus = SOV_NF_sakusen3 }
+		x = 6
+		y = 16
+		cost = 3
+        completion_reward = {  #国民精神「統一戦争」
+			create_wargoal = {
+				type = take_state_focus
+				target = WGR
+				expire = 0
+				generator = { 282 }
+			}
+        }
+    }
+
+	#第二次世界大戦
+	focus = {
+		id = SOV_NF_sekaitaisen
+		icon = GFX_focus_spr_anarchism_knows_no_borders
+		prerequisite = { focus = SOV_NF_nitirosensou focus = SOV_NF_touitu }
+		x = 5
+		y = 17
+		cost = 10
+		available = {
+			has_country_flag = SOV_WW2
+		}
+        completion_reward = {
+        }
+    }
+
+	#第二次世界大戦
+	focus = {
+		id = SOV_NF_reisen
+		icon = GFX_focus_spr_anarchism_knows_no_borders
+		prerequisite = { focus = SOV_NF_sekaitaisen }
+		x = 5
+		y = 18
+		cost = 10
+		available = {
+			has_country_flag = SOV_reisen
+		}
+        completion_reward = {
+        }
+    }
+
+	#不況への対応
+	focus = {
+		id = SOV_NF_hukyoutaiou
+		icon = GFX_goal_generic_production2
+		mutually_exclusive = { focus = SOV_NF_hukyoutaiouB }
+		prerequisite = { focus = SOV_NF_saisyouninnmei }
+		x = 7
+		y = 4
+		cost = 10
+		available = {
+			has_country_flag = SOV_HOSYUA
+		}
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = hukyouA
+				add_idea = hukyouB
+			}
+        }
+    }
+
+	#公共事業による雇用改善
+	focus = {
+		id = SOV_NF_koukyouzigyou
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = SOV_NF_hukyoutaiou }
+		x = 7
+		y = 5
+		cost = 10
+        completion_reward = {
+			add_ideas = SOV_koukyouzigyou
+        }
+    }
+
+	#不況の克服
+	focus = {
+		id = SOV_NF_kokuhuku
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_NF_koukyouzigyou }
+		x = 7
+		y = 6
+		cost = 10
+        completion_reward = {
+			remove_ideas = hukyouB
+        }
+    }
+
+	#不況への対応
+	focus = {
+		id = SOV_NF_hukyoutaiouB
+		icon = GFX_goal_generic_production2
+		mutually_exclusive = { focus = SOV_NF_hukyoutaiou }
+		prerequisite = { focus = SOV_NF_saisyouninnmei }
+		x = 5
+		y = 4
+		cost = 10
+		available = {
+			has_country_flag = SOV_HOSYUB
+		}
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = hukyouA
+				add_idea = hukyouB
+			}
+        }
+    }
+
+	#手形発行
+	focus = {
+		id = SOV_NF_koukyouzigyouB
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = SOV_NF_hukyoutaiouB }
+		x = 5
+		y = 5
+		cost = 10
+        completion_reward = {
+			add_ideas = SOV_tegata
+        }
+    }
+
+	#不況を強引に克服
+	focus = {
+		id = SOV_NF_kokuhukuB
+		icon = GFX_focus_mex_privatisation
+		prerequisite = { focus = SOV_NF_koukyouzigyouB }
+		x = 5
+		y = 6
+		cost = 10
+        completion_reward = {
+			remove_ideas = hukyouB
+        }
+    }
+
+	#貴族の処分について　イベント「反対派貴族の処遇」
+	focus = {
+		id = SOV_NF_kizoku
+		icon = GFX_focus_mex_arrest_general_cedillo
+		prerequisite = { focus = SOV_NF_kokuhuku focus = SOV_NF_kokuhukuB }
+		prerequisite = { focus = SOV_NF_sangyouBC }
+		prerequisite = { focus = SOV_NF_sangyouAC }
+		x = 8
+		y = 7
+		cost = 10
+        completion_reward = {
+			country_event = { 
+				id = SOVibents.9 
+			}
+        }
+    }
+
+	#ツァーリ親衛隊
+	focus = {
+		id = SOV_NF_kouteisineitai
+		icon = GFX_focus_generic_military_mission
+		prerequisite = { focus = SOV_NF_kizoku }
+		x = 8
+		y = 8
+		cost = 5
+        completion_reward = {
+			load_oob = SOV_kouteisineitai
+        }
+    }
+
+	#皇帝は権力を破棄
+	focus = {
+		id = SOV_NF_kouteihakennryokuwohaki
+		icon = GFX_focus_rom_abdicate
+		mutually_exclusive = { focus = SOV_NF_one focus = SOV_NF_kyousannzyugi }
+		prerequisite = { focus = SOV_NF_gozen }
+		x = 1
+		y = 1
+		cost = 1
+		available = {
+			always = no
+		}
+		bypass = {
+			has_country_flag = SOV_KETUDANN
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = yes
+        completion_reward = {
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikkennsyugi
+		icon = GFX_goal_generic_forceful_treaty
+		mutually_exclusive = { focus = SOV_NF_douma }
+		prerequisite = { focus = SOV_NF_kouteihakennryokuwohaki }
+		x = 4
+		y = 2
+		cost = 1
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = SOV_NF_douma
+		icon = GFX_goal_support_democracy
+		available = {
+			is_ai = no
+		}
+		mutually_exclusive = { focus = SOV_NF_rikkennsyugi }
+		prerequisite = { focus = SOV_NF_kouteihakennryokuwohaki }
+		x = -1
+		y = 2
+		cost = 1
+		completion_reward = {
+			add_country_leader_role = {
+				character = SOV_gikai
+				promote_leader = yes
+			}
+			hidden_effect = {
+				country_event = { id = SOVibents.10 days = 3 } 
+			}
+			
+		}
+	}
+
+	focus = {
+		id = SOV_NF_minsyusyugi
+		icon = GFX_goal_support_democracy
+		mutually_exclusive = { focus = SOV_NF_kyousansyugi }
+		prerequisite = { focus = SOV_NF_douma }
+		x = 0
+		y = 3
+		cost = 10
+		completion_reward = {
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_popularity = {
+				ideology = democratic 
+				popularity = 0.5
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kaihou
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = SOV_NF_minsyusyugi }
+		x = 0
+		y = 4
+		cost = 10
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			create_faction = RUSRENNPOU
+			release_puppet = POL
+			release_puppet = FIN
+			release_puppet = EST
+			release_puppet = LAT
+			release_puppet = LIT
+			release_puppet = UKR 
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kyousyou
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = SOV_NF_kaihou focus = SOV_NF_kyousansyugi1 }
+		mutually_exclusive = { focus = SOV_NF_dokuzizinei }
+		x = -2
+		y = 5
+		cost = 10
+		completion_reward = {
+			country_event = { 
+				id = SOVibents.1 
+			}
+			EGN = {
+				country_event = { id = ENGibents.1 days = 3 } 
+			}
+			FRA = { add_opinion_modifier = { target = ROOT modifier = JAP_join_the_london_naval_treaty } }
+			USA = { add_opinion_modifier = { target = ROOT modifier = JAP_join_the_london_naval_treaty } }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = JAP_join_the_london_naval_treaty } }
+			add_opinion_modifier = { target = FRA modifier = JAP_join_the_london_naval_treaty }
+			add_opinion_modifier = { target = USA modifier = JAP_join_the_london_naval_treaty }
+			add_opinion_modifier = { target = ENG modifier = JAP_join_the_london_naval_treaty }
+		}
+	}
+
+	focus = {
+		id = SOV_NF_dokuzizinei
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = SOV_NF_kaihou }
+		mutually_exclusive = { focus = SOV_NF_kyousyou }
+		x = 0
+		y = 5
+		cost = 10
+		completion_reward = {
+			create_faction = RUSMINSYUZINEI
+			country_event = { 
+				id = SOVibents.1 
+			}
+		}
+	}
+
+	#不況への対応
+	focus = {
+		id = SOV_NF_hukyoutaiou1
+		icon = GFX_goal_generic_production2
+		mutually_exclusive = { focus = SOV_NF_hukyoutaiou1B }
+		prerequisite = { focus = SOV_NF_kyousyou focus = SOV_NF_dokuzizinei }
+		x = -2
+		y = 6
+		cost = 10
+		available = {
+			has_country_flag = SOV_HOSYUA
+		}
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = hukyouA
+				add_idea = hukyouB
+			}
+        }
+    }
+
+	#公共事業による雇用改善
+	focus = {
+		id = SOV_NF_koukyouzigyou1
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = SOV_NF_hukyoutaiou1 }
+		x = -2
+		y = 7
+		cost = 10
+        completion_reward = {
+			add_ideas = SOV_koukyouzigyou
+        }
+    }
+
+	#不況の克服
+	focus = {
+		id = SOV_NF_kokuhuku1
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_NF_koukyouzigyou1 }
+		x = -2
+		y = 8
+		cost = 10
+        completion_reward = {
+			remove_ideas = hukyouB
+        }
+    }
+
+	#不況への対応
+	focus = {
+		id = SOV_NF_hukyoutaiou1B
+		icon = GFX_goal_generic_production2
+		mutually_exclusive = { focus = SOV_NF_hukyoutaiou1 }
+		prerequisite = { focus = SOV_NF_dokuzizinei focus = SOV_NF_kyousyou }
+		x = 0
+		y = 6
+		cost = 10
+		available = {
+			has_country_flag = SOV_HOSYUB
+		}
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = hukyouA
+				add_idea = hukyouB
+			}
+        }
+    }
+
+	#手形発行
+	focus = {
+		id = SOV_NF_koukyouzigyou1B
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = SOV_NF_hukyoutaiou1B }
+		x = 0
+		y = 7
+		cost = 10
+        completion_reward = {
+			add_ideas = SOV_tegata
+        }
+    }
+
+	#不況を強引に克服
+	focus = {
+		id = SOV_NF_kokuhuku1B
+		icon = GFX_focus_mex_privatisation
+		prerequisite = { focus = SOV_NF_koukyouzigyou1B }
+		x = 0
+		y = 8
+		cost = 10
+        completion_reward = {
+			remove_ideas = hukyouB
+        }
+    }
+
+	focus = {
+		id = SOV_NF_renpouka
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = SOV_NF_kokuhuku1 focus = SOV_NF_kokuhuku1B }
+		x = -1
+		y = 9
+		cost = 10
+		completion_reward = {
+			annex_country = { target = POL transfer_troops = yes }
+			annex_country = { target = FIN transfer_troops = yes }
+			annex_country = { target = EST transfer_troops = yes }
+			annex_country = { target = LAT transfer_troops = yes }
+			annex_country = { target = LIT transfer_troops = yes }
+			annex_country = { target = UKR transfer_troops = yes }
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kyousansyugi
+		icon = GFX_goal_support_communism
+		mutually_exclusive = { focus = SOV_NF_minsyusyugi }
+		prerequisite = { focus = SOV_NF_douma }
+		x = -2
+		y = 3
+		cost = 10
+		completion_reward = {
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = yes
+			}
+			add_popularity = {
+				ideology = communism 
+				popularity = 0.5
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kyousansyugi1
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = SOV_NF_kyousansyugi }
+		x = -2
+		y = 4
+		cost = 10
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			create_faction = SOVNPOU
+			release_puppet = POL
+			release_puppet = FIN
+			release_puppet = EST
+			release_puppet = LAT
+			release_puppet = LIT
+			release_puppet = UKR 
+		}
+	}
+
+	focus = {
+		id = SOV_NF_gun
+		icon = GFX_focus_SOV_restore_cossack_units
+		x = 32
+		y = 0
+		cost = 5
+        completion_reward = {
+			army_experience = 10
+			navy_experience = 10
+			air_experience = 10
+        }
+    }
+
+
+	focus = {
+		id = SOV_NF_rikugun
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_NF_gun }
+        completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 1.0
+				uses = 1
+				category = land_doctrine
+			}
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+        }
+    }
+	focus = {
+		id = SOV_NF_rikugunA
+		icon = GFX_focus_SOV_the_glory_of_the_red_army_alternative
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugun }
+		mutually_exclusive = { focus = SOV_NF_rikugunB }
+        completion_reward = {
+			add_ideas = SOV_rikugun
+			add_tech_bonus = {
+				name = GER_artillery_bombardment
+				bonus = 0.5
+				uses = 2
+				category = tank
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikugunAA
+		icon = GFX_focus_generic_license_production
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugunA }
+        completion_reward = {
+			add_ideas = SOV_soubi
+			add_tech_bonus = {
+				name = GER_artillery_bombardment
+				bonus = 0.5
+				uses = 2
+				category = cat_medium_armor
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikugunAB
+		icon = GFX_goal_generic_small_arms
+		x = 18
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugunAA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_soubi
+				add_idea = SOV_soubiA
+			}
+			add_tech_bonus = {
+				name = GER_artillery_bombardment
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikugunAC
+		icon = GFX_goal_generic_army_artillery2
+		x = 18
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugunAB }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_soubiA
+				add_idea = SOV_soubiB
+			}
+			add_tech_bonus = {
+				name = GER_artillery_bombardment
+				bonus = 0.5
+				uses = 2
+				category = artillery
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikugunBA
+		icon = GFX_focus_SOV_the_road_of_life
+		x = 20
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugunA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_rikugun
+				add_idea = SOV_rikugunA
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikugunBB
+		icon = GFX_focus_generic_land_reclamation
+		x = 20
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugunBA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_rikugunA
+				add_idea = SOV_rikugunB
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikugunBC
+		icon = GFX_focus_generic_military_mission
+		x = 20
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugunBB }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_rikugunB
+				add_idea = SOV_rikugunC
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_rikudoku
+		icon = GFX_focus_ITA_comandante_diavolo
+		x = 19
+		y = 6
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugunBC focus = SOV_NF_rikugunAC }
+        completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.3
+				uses = 2
+				category = land_doctrine
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyu
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 23
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_NF_rikugun }
+        completion_reward = {
+			add_ideas = SOV_gunzyu
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+					is_core_of = ROOT
+					not = {
+						OR = {
+							state = 88
+							state = 81
+							state = 91
+						}
+					}
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyuAA
+		icon = GFX_focus_mex_privatisation
+		x = 22
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_NF_gunzyu }
+        completion_reward = {
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyuAB
+		icon = GFX_focus_generic_tank_production
+		x = 22
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_NF_gunzyuAA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_gunzyu
+				add_idea = SOV_gunzyuA
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyuAC
+		icon = GFX_focus_generic_women_in_military
+		x = 22
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_NF_gunzyuAB }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_gunzyuA
+				add_idea = SOV_gunzyuB
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyuBA
+		icon = GFX_focus_generic_combined_arms
+		x = 24
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_NF_gunzyu focus = SOV_NF_gunzyuAC }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_gunzyuB
+				add_idea = SOV_gunzyuC
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyuBB
+		icon = GFX_goal_generic_scientific_exchange
+		x = 24
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_NF_gunzyuBA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_gunzyuC
+				add_idea = SOV_gunzyuD
+			}
+			add_research_slot = 1
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyuBC
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 24
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_NF_gunzyuBB }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_gunzyuD
+				add_idea = SOV_gunzyuE
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_gunzyuN
+		icon = GFX_focus_research
+		x = 23
+		y = 6
+		cost = 10
+		prerequisite = { focus = SOV_NF_gunzyuBC focus = SOV_NF_gunzyuAC }
+        completion_reward = {
+			add_research_slot = 1
+        }
+    }
+
+
+	focus = {
+		id = SOV_NF_kaigun
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 32
+		y = 1
+		cost = 5
+		prerequisite = { focus =  SOV_NF_gun }
+        completion_reward = {
+			navy_experience = 30
+			add_doctrine_cost_reduction = {
+				name = land_doc_navy
+				uses = 1
+				cost_reduction = 1.0
+				category = naval_doctrine
+			}
+			add_doctrine_cost_reduction = {
+				name = land_doc_navy
+				uses = 2
+				cost_reduction = 0.5
+				category = naval_doctrine
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunA
+		icon = GFX_focus_BRA_converted_carriers
+		x = 30
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigun }
+		mutually_exclusive = { focus = SOV_NF_kaigunB }
+        completion_reward = {
+			add_ideas = SOV_kukidou
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunAA
+		icon = GFX_focus_SMB_blue_water_fleet
+		x = 29
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_kukidou
+				add_idea = SOV_kukidouA
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunAB
+		icon = GFX_focus_SWE_coastal_support
+		x = 29
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunAA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_kukidouA
+				add_idea = SOV_kukidouB
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunAC
+		icon = GFX_focus_generic_naval_discipline
+		x = 29
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunAB }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_kukidouB
+				add_idea = SOV_kukidouC
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunB
+		icon = GFX_focus_generic_midget_submarines
+		x = 34
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigun }
+		mutually_exclusive = { focus = SOV_NF_kaigunA }
+        completion_reward = {
+			add_ideas = SOV_tusyou
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunBA
+		icon = GFX_goal_poland_goal
+		x = 35
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunB }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_tusyou
+				add_idea = SOV_tusyouA
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunBB
+		icon = GFX_focus_generic_refit_civilian_ships
+		x = 35
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunBA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_tusyouA
+				add_idea = SOV_tusyouB
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunBC
+		icon = GFX_SOV_long_range_raiders_ccp_2d_sov_compatibility
+		x = 35
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunBB }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_tusyouB
+				add_idea = SOV_tusyouC
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunC
+		icon = GFX_focus_SWE_italian_destroyers
+		x = 32
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigun }
+        completion_reward = {
+			add_ideas = SOV_senkan
+
+				create_equipment_variant = {
+					name = "インペラートル・アレクサンドル1世級"
+					type = ship_hull_super_heavy_1
+					name_group = SOV_BB_IMPERIAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_battery_slot = ship_super_heavy_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = heavy_ship_engine_2
+						fixed_ship_secondaries_slot = ship_secondaries_2
+						fixed_ship_armor_slot = ship_armor_shbb
+						front_1_custom_slot = ship_anti_air_1
+						front_2_custom_slot = empty
+						mid_1_custom_slot = empty
+						mid_2_custom_slot = ship_secondaries_2
+						mid_3_custom_slot = ship_secondaries_2
+						rear_1_custom_slot = ship_super_heavy_battery_1
+						rear_2_custom_slot = ship_airplane_launcher_1
+					}
+				}
+				custom_effect_tooltip = SOV_IA
+				hidden_effect = {
+					add_equipment_production = {
+						equipment = {
+							type = ship_hull_super_heavy_1
+							creator = "SOV" 
+							version_name = "インペラートル・アレクサンドル1世級"
+						}
+						name = "インペラートル・アレクサンドル1世" 
+						requested_factories = 1
+						progress = 0.7
+						amount = 1
+					}
+					add_equipment_production = {
+						equipment = {
+							type = ship_hull_super_heavy_1
+							creator = "SOV" 
+							version_name = "インペラートル・アレクサンドル1世"
+						}
+						name = "インペラートル・エカチェリーナ2世" 
+						requested_factories = 1
+						progress = 0.5
+						amount = 1
+					}
+				}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunCA
+		icon = GFX_focus_generic_navy_battleship2
+		x = 32
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunC }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_senkan
+				add_idea = SOV_senkanA
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaigunCB
+		icon = GFX_focus_generic_destroyer
+		x = 32
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunCA }
+        completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_senkanA
+				add_idea = SOV_senkanB
+			}
+        }
+    }
+
+	focus = {
+		id = SOV_NF_zousen
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 32
+		y = 6
+		cost = 5
+		prerequisite = { focus = SOV_NF_kaigunAC focus = SOV_NF_kaigunBC focus = SOV_NF_kaigunCB }
+        completion_reward = {
+			if = {
+				limit = {
+					NOT = {
+						any_owned_state = {
+							dockyard > 0
+							free_building_slots = {
+								building = dockyard
+								size > 2
+								include_locked = yes
+							}
+						}
+					}
+					any_owned_state = {
+						is_coastal = yes
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_coastal = yes
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = dockyard
+						level = 3
+						instant_build = yes
+					}
+				}
+				set_country_flag = naval_effort_built
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = naval_effort_built }
+					any_owned_state = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = dockyard
+						level = 3
+						instant_build = yes
+					}
+				}
+				set_country_flag = naval_effort_built
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = naval_effort_built }
+					NOT = {
+						any_owned_state = {
+							free_building_slots = {
+								building = dockyard
+								size > 2
+								include_locked = yes
+							}
+						}
+					}
+				}
+				random_state = {
+					limit = {
+						controller = { tag = ROOT }
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = dockyard
+						level = 3
+						instant_build = yes
+					}
+				}
+			}	
+        }
+    }
+
+	focus = {
+		id = SOV_NF_kaikakukanryou
+		icon = GFX_focus_generic_support_the_left_right
+		x = 24
+		y = 8
+		cost = 5
+		prerequisite = { focus = SOV_NF_kuugunseisin focus = SOV_NF_kantaikkessen focus = SOV_NF_hokyu }
+        completion_reward = {
+			set_country_flag = SOV_GUNZIKAIKAKUED
+        }
+    }
+	
+	focus = {
+		id = SOV_industrial
+		icon = GFX_goal_generic_production
+		x = 43
+		y = 2
+		cost = 3
+		prerequisite = { focus = SOV_NF_kouritukaB focus = SOV_NF_kouritukaA focus = SOV_NF_kouritukaC }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				date < 1939.1.1
+				OR = { 
+					# we dont want chinese minors to go crazy on slots early since they get eaten
+					tag = GXC 
+					tag = YUN
+					tag = SHX
+					tag = XSM
+					tag = BEL
+					tag = LUX
+					tag = HOL
+					tag = DEN
+					# we also dont want tiny nations to go crazy with slots right away
+					num_of_controlled_states < 2
+				}				
+			}
+		}
+	}
+	focus = {
+		id = SOV_construction_effort
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_industrial }
+		x = 44
+		y = 3
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY  }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 2
+		}
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 1
+						include_locked = yes
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}			
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_production_effort
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = SOV_industrial }
+		x = 42
+		y = 3
+		cost = 3
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+					is_core_of = ROOT
+					not = {
+						OR = {
+							state = 88
+							state = 81
+							state = 91
+						}
+					}
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+					is_core_of = ROOT
+					not = {
+						OR = {
+							state = 88
+							state = 81
+							state = 91
+						}
+					}					
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = SOV_construction_effort_2
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_construction_effort }
+		x = 44
+		y = 4
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY  }
+		available_if_capitulated = yes
+		ai_will_do = {
+
+			factor = 2
+		}
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 1
+						include_locked = yes
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = SOV_production_effort_2
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = SOV_production_effort }
+		x = 42
+		y = 4
+		cost = 3
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+					is_core_of = ROOT
+					not = {
+						OR = {
+							state = 88
+							state = 81
+							state = 91
+						}
+					}
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+					is_core_of = ROOT
+					not = {
+						OR = {
+							state = 88
+							state = 81
+							state = 91
+						}
+					}					
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = SOV_production_effort_3
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = SOV_production_effort_2 }
+		x = 42
+		y = 5
+		cost = 3
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = SOV_construction_effort_3
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_construction_effort_2 }
+		x = 44
+		y = 5
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY  }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 2
+		}
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 2
+						include_locked = yes
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kougyoukaA
+		icon = GFX_focus_generic_industry_3
+		x = 42
+		y = 0
+		cost = 5
+		mutually_exclusive = { focus = SOV_NF_kougyoukaB }
+		completion_reward = {
+			war_support_factor = -0.5
+			add_ideas = SOV_minzyuyuusen
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+					is_core_of = ROOT
+					not = {
+						OR = {
+							state = 88
+							state = 81
+							state = 91
+						}
+					}
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kougyoukaB
+		icon = GFX_focus_generic_industry_2
+		mutually_exclusive = { focus = SOV_NF_kougyoukaA }
+		x = 44
+		y = 0
+		cost = 5
+		completion_reward = {
+			war_support_factor = 0.10
+			add_ideas = SOV_gunzyuyuusen
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV }
+					is_core_of = ROOT
+					not = {
+						OR = {
+							state = 88
+							state = 81
+							state = 91
+						}
+					}
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kouritukaA
+		icon = GFX_goal_continuous_repairments
+		prerequisite = { focus = SOV_NF_kougyoukaA focus = SOV_NF_kougyoukaB }
+		mutually_exclusive = { focus = SOV_NF_kouritukaB focus = SOV_NF_kouritukaC }
+		x = 41
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_ideas = SOV_kouritukaA
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kouritukaB
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = SOV_NF_kougyoukaB focus = SOV_NF_kougyoukaA }
+		mutually_exclusive = { focus = SOV_NF_kouritukaA focus = SOV_NF_kouritukaC }
+		x = 43
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_ideas = SOV_kouritukaB
+		}
+	}
+
+	focus = {
+		id = SOV_NF_kouritukaC
+		icon = GFX_goal_generic_air_production
+		prerequisite = { focus = SOV_NF_kougyoukaB focus = SOV_NF_kougyoukaA }
+		mutually_exclusive = { focus = SOV_NF_kouritukaB focus = SOV_NF_kouritukaA }
+		x = 45
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_ideas = SOV_kouritukaC
+		}
+	}
+
+
+}

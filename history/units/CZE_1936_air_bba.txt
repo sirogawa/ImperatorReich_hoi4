@@ -1,0 +1,49 @@
+
+
+### Air Wings
+air_wings = {
+	# Letectvo I.Arm叩dy -- Prague
+	# Letectvo Hlavniho Velitelstivi -- Prague
+	9 = { 
+		small_plane_airframe_0 = {		# Avia B.534
+			owner = "CZE" 
+			amount = 36
+			version_name = "アビア B.534"
+		}
+		medium_plane_airframe_0 =  {	# Bloch MB.200
+			owner = "CZE" 
+			amount = 72
+			creator = "FRA"
+			version_name = "ブロシュ M.B. 200"
+		}
+		small_plane_cas_airframe_0 =  {		# Aero A-101
+			owner = "CZE" 
+			amount = 24
+			version_name = "エアロ A.101"
+		}
+	}
+
+	# Letectvo III.Arm叩dy -- Bratislava
+	70 = {
+		small_plane_airframe_0 = {		# Avia B.534
+			owner = "CZE" 
+			amount = 36
+			version_name = "アビア B.534"
+		}
+	}
+
+	# Letectvo IV.Arm叩dy -- Olomouc
+	75 = {
+		small_plane_airframe_0 = {		# Avia B.534
+			owner = "CZE" 
+			amount = 72
+			version_name = "アビア B.534"
+		}
+		small_plane_cas_airframe_0 =  {		# Aero A-101
+			owner = "CZE" 
+			amount = 24
+			version_name = "エアロ A.101"
+		}
+	}
+}
+
